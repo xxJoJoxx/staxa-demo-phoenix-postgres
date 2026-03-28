@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+cd -P -- "$(dirname -- "$0")"
+PHX_SERVER=false exec ./staxa_demo eval "StaxaDemo.Release.seed()"

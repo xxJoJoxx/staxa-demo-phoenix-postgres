@@ -1,0 +1,7 @@
+<div class="container">
+  <h1>Edit Contact</h1>
+
+  <.contact_form changeset={@changeset} action={~p"/contacts/#{@contact}"} method="put" />
+
+  <a href={~p"/contacts/#{@contact}"} class="btn">Cancel</a>
+</div>

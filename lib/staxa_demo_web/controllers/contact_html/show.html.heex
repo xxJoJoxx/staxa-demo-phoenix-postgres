@@ -1,0 +1,35 @@
+<div class="container">
+  <h1><%= @contact.name %></h1>
+
+  <%= if Phoenix.Flash.get(@flash, :info) do %>
+    <div class="alert alert-info"><%= Phoenix.Flash.get(@flash, :info) %></div>
+  <% end %>
+
+  <div class="detail-card">
+    <div class="detail-row">
+      <strong>Email:</strong>
+      <span><%= @contact.email %></span>
+    </div>
+    <div class="detail-row">
+      <strong>Phone:</strong>
+      <span><%= @contact.phone || "—" %></span>
+    </div>
+    <div class="detail-row">
+      <strong>Notes:</strong>
+      <span><%= @contact.notes || "—" %></span>
+    </div>
+    <div class="detail-row">
+      <strong>Created:</strong>
+      <span><%= Calendar.strftime(@contact.inserted_at, "%B %d, %Y at %I:%M %p") %></span>
+    </div>
+  </div>
+
+  <div class="actions-bar">
+    <a href={~p"/contacts/#{@contact}/edit"} class="btn btn-primary">Edit</a>
+    <form method="post" action={~p"/contacts/#{@contact}/delete"} style="display:inline" onsubmit="return confirm('Delete this contact?')">
+      <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+    <a href={~p"/"} class="btn">Back to List</a>
+  </div>
+</div>

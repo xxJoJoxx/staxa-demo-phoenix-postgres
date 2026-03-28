@@ -1,0 +1,44 @@
+<div class="container">
+  <h1>Contacts</h1>
+
+  <%= if Phoenix.Flash.get(@flash, :info) do %>
+    <div class="alert alert-info"><%= Phoenix.Flash.get(@flash, :info) %></div>
+  <% end %>
+  <%= if Phoenix.Flash.get(@flash, :error) do %>
+    <div class="alert alert-error"><%= Phoenix.Flash.get(@flash, :error) %></div>
+  <% end %>
+
+  <a href={~p"/contacts/new"} class="btn btn-primary">Add Contact</a>
+
+  <%= if Enum.empty?(@contacts) do %>
+    <p class="empty-state">No contacts yet. Add your first contact!</p>
+  <% else %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= for contact <- @contacts do %>
+          <tr>
+            <td><%= contact.name %></td>
+            <td><%= contact.email %></td>
+            <td><%= contact.phone || "—" %></td>
+            <td class="actions">
+              <a href={~p"/contacts/#{contact}"}>View</a>
+              <a href={~p"/contacts/#{contact}/edit"}>Edit</a>
+              <form method="post" action={~p"/contacts/#{contact}/delete"} style="display:inline" onsubmit="return confirm('Delete this contact?')">
+                <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+                <button type="submit" class="btn-link danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</div>
